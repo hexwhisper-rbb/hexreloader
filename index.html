@@ -10,1221 +10,826 @@
 
 <style>
 *{box-sizing:border-box}
-
 :root{
- --bg:#030705;
- --panel:#09110d;
- --panel2:#101b14;
- --green:#39ff88;
- --green2:#a0ffc1;
- --text:#e9fff0;
- --muted:#82978a;
- --border:#1b3928;
- --red:#ff6565;
+  --bg:#030705;
+  --panel:#09120d;
+  --panel2:#0d1a12;
+  --line:#1c3a27;
+  --green:#36ff83;
+  --green2:#a5ffc2;
+  --muted:#83a28e;
+  --red:#ff6565;
 }
-
 body{
- margin:0;
- background:var(--bg);
- color:var(--text);
- font-family:Arial,sans-serif;
+  margin:0;
+  background:var(--bg);
+  color:#e6f8eb;
+  font-family:Arial, sans-serif;
 }
-
 header{
- padding:25px 15px;
- text-align:center;
- background:#07100b;
- border-bottom:1px solid var(--border);
+  padding:20px 15px;
+  text-align:center;
+  border-bottom:1px solid var(--line);
+  background:#050b07;
 }
-
 .logo{
- font-size:25px;
- font-weight:900;
- letter-spacing:3px;
- color:var(--green);
- text-shadow:0 0 15px #39ff8870;
+  color:var(--green);
+  font-size:23px;
+  font-weight:900;
+  letter-spacing:2px;
+  text-shadow:0 0 12px #20ff70;
 }
-
-.subtitle{
- margin-top:9px;
- font-size:10px;
- letter-spacing:3px;
- color:var(--muted);
+.sub{
+  color:var(--muted);
+  font-size:11px;
+  margin-top:7px;
+  letter-spacing:2px;
 }
-
-.container{
- max-width:1100px;
- margin:auto;
- padding:15px;
+main{
+  width:min(100%,950px);
+  margin:auto;
+  padding:15px;
 }
-
-.panel{
- background:var(--panel);
- border:1px solid var(--border);
- border-radius:12px;
- padding:15px;
- margin-bottom:16px;
+.panel,.account{
+  background:var(--panel);
+  border:1px solid var(--line);
+  border-radius:12px;
+  padding:15px;
+  margin-bottom:15px;
 }
-
-.section-title{
- color:var(--green);
- font-size:13px;
- font-weight:bold;
- letter-spacing:1.5px;
- margin-bottom:14px;
+h2{
+  color:var(--green);
+  font-size:16px;
+  margin:0 0 13px;
 }
-
-.statusbar{
- display:flex;
- align-items:center;
- justify-content:space-between;
- flex-wrap:wrap;
- gap:12px;
+h3{
+  margin:0;
+  color:var(--green2);
+  font-size:15px;
 }
-
-.status{
- font-size:11px;
- color:var(--muted);
-}
-
-.dot{
- display:inline-block;
- width:8px;
- height:8px;
- border-radius:50%;
- background:#777;
- margin-right:6px;
-}
-
-.dot.on{
- background:var(--green);
- box-shadow:0 0 10px var(--green);
-}
-
-.dot.off{
- background:var(--red);
-}
-
-button{
- border:0;
- border-radius:7px;
- padding:12px;
- font-weight:bold;
- font-size:11px;
- cursor:pointer;
-}
-
-button:disabled{
- opacity:.5;
- cursor:not-allowed;
-}
-
-input,select{
- width:100%;
- background:#030906;
- color:white;
- border:1px solid var(--border);
- border-radius:7px;
- padding:13px;
- outline:none;
- font-size:13px;
-}
-
-input:focus,select:focus{
- border-color:var(--green);
- box-shadow:0 0 8px #39ff8820;
-}
-
 label{
- display:block;
- font-size:11px;
- color:var(--muted);
- margin:14px 0 7px;
+  display:block;
+  color:var(--muted);
+  font-size:12px;
+  margin:12px 0 6px;
 }
-
-.auth-button{
- width:100%;
- margin-top:12px;
- background:var(--green);
- color:#001a09;
+input,select{
+  width:100%;
+  padding:12px;
+  border:1px solid var(--line);
+  border-radius:8px;
+  background:#030906;
+  color:white;
+  outline:none;
+  font-size:14px;
 }
-
-.secondary{
- background:#24352a;
- color:white;
+input:focus,select:focus{
+  border-color:var(--green);
 }
-
-.global-controls{
- display:grid;
- grid-template-columns:1fr 1fr;
- gap:10px;
+button{
+  border:1px solid #267844;
+  background:#0b2414;
+  color:var(--green2);
+  padding:11px 13px;
+  border-radius:8px;
+  font-weight:bold;
+  cursor:pointer;
+  margin:5px 3px 0 0;
 }
-
-.start-all{
- background:var(--green);
- color:#001b09;
+button.primary{
+  background:var(--green);
+  color:#031008;
+  border-color:var(--green);
 }
-
-.pause-all{
- background:#26372c;
- color:white;
+button.danger{
+  border-color:#783333;
+  color:#ff9b9b;
+  background:#241010;
 }
-
-.account{
- border:1px solid var(--border);
- border-radius:13px;
- overflow:hidden;
- background:var(--panel);
- margin-bottom:19px;
+button:disabled{
+  opacity:.45;
+  cursor:not-allowed;
 }
-
-.account-head{
- padding:16px;
- background:#0c1710;
- border-bottom:1px solid var(--border);
- display:flex;
- justify-content:space-between;
- align-items:center;
- gap:10px;
+.actions{
+  display:flex;
+  flex-wrap:wrap;
+  gap:5px;
+  margin-top:12px;
 }
-
-.account-name{
- color:var(--green);
- font-weight:900;
- letter-spacing:2px;
- font-size:14px;
+.status{
+  font-size:12px;
+  color:var(--muted);
+  margin-top:10px;
+  overflow-wrap:anywhere;
 }
-
-.account-state{
- font-size:10px;
- color:var(--muted);
+.status.running{color:var(--green)}
+.status.error{color:var(--red)}
+.topline{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:10px;
 }
-
-.account-body{
- padding:15px;
+.account-number{
+  color:var(--muted);
+  font-size:11px;
+  margin-bottom:5px;
 }
-
-.account-grid{
- display:grid;
- grid-template-columns:1fr 1fr;
- gap:9px;
- margin-top:14px;
+iframe{
+  width:100%;
+  height:560px;
+  border:1px solid var(--line);
+  border-radius:8px;
+  margin-top:12px;
+  background:#fff;
 }
-
-.account-grid button{
- min-height:42px;
+.logbox{
+  background:#020503;
+  border:1px solid var(--line);
+  padding:10px;
+  height:180px;
+  overflow:auto;
+  border-radius:8px;
+  font-family:monospace;
+  font-size:11px;
+  line-height:1.7;
+  color:#a7efba;
 }
-
-.save{
- background:#173d27;
- color:var(--green);
+.logline{
+  border-bottom:1px solid #102016;
+  padding:3px 0;
+  overflow-wrap:anywhere;
 }
-
-.refresh{
- background:var(--green);
- color:#001b09;
+.hidden{display:none!important}
+.small{
+  color:var(--muted);
+  font-size:11px;
+  line-height:1.6;
 }
-
-.start{
- background:#163d29;
- color:var(--green);
-}
-
-.pause{
- background:#29362e;
- color:white;
-}
-
-.browser{
- margin-top:17px;
- border:1px solid #244331;
- border-radius:10px;
- overflow:hidden;
- background:#020503;
-}
-
-.browser-top{
- background:#111d15;
- padding:13px;
- display:flex;
- justify-content:space-between;
- align-items:center;
- gap:10px;
-}
-
-.browser-name{
- font-size:11px;
- font-weight:bold;
- color:var(--green);
- letter-spacing:1px;
-}
-
-.browser-link{
- color:var(--green2);
- font-size:11px;
- text-decoration:none;
-}
-
-.browser iframe{
- display:block;
- width:100%;
- height:520px;
- border:0;
- background:#080e09;
-}
-
-.browser-empty{
- min-height:520px;
- display:flex;
- flex-direction:column;
- align-items:center;
- justify-content:center;
- text-align:center;
- padding:25px;
- color:var(--muted);
- gap:12px;
- font-size:12px;
-}
-
-.browser-empty strong{
- color:var(--green);
- font-size:15px;
-}
-
-.last-check{
- margin-top:14px;
- padding:11px;
- border-radius:7px;
- background:#0d1710;
- color:var(--muted);
- font-size:11px;
-}
-
-.logs{
- background:var(--panel);
- border:1px solid var(--border);
- border-radius:12px;
- padding:15px;
-}
-
-.logs-title{
- color:var(--green);
- font-size:13px;
- font-weight:bold;
- margin-bottom:12px;
-}
-
-#loglist{
- max-height:230px;
- overflow:auto;
- font-size:11px;
- color:var(--muted);
- line-height:2;
- overflow-wrap:anywhere;
-}
-
-.log-line{
- border-bottom:1px solid #15271c;
- padding:4px 0;
-}
-
 footer{
- text-align:center;
- padding:25px 10px;
- font-size:10px;
- color:#64786a;
- letter-spacing:2px;
+  text-align:center;
+  color:#557462;
+  padding:20px;
+  font-size:11px;
 }
-
-@media(min-width:750px){
- .browser iframe{height:600px}
- .browser-empty{min-height:600px}
- .account-grid button{font-size:12px}
+@media(min-width:700px){
+  main{padding:25px}
+  iframe{height:620px}
 }
-
 </style>
 </head>
 
 <body>
 
 <header>
- <div class="logo">RELOADING BOT V2</div>
- <div class="subtitle">HEXWHISPER CLOUD CONTROL SYSTEM</div>
+  <div class="logo">RELOADING BOT V2</div>
+  <div class="sub">HEXWHISPER SYSTEMS</div>
 </header>
 
-<main class="container">
+<main>
 
- <!-- CONNECTION STATUS -->
+  <!-- AUTHENTICATION -->
+  <section class="panel" id="authPanel">
+    <h2>SUPABASE ACCOUNT ACCESS</h2>
 
- <section class="panel statusbar">
-  <div>
-   <div class="status">
-    <span class="dot" id="connectionDot"></span>
-    <span id="connectionText">CHECKING SUPABASE...</span>
-   </div>
+    <label>Email address</label>
+    <input id="email" type="email" placeholder="Enter your Supabase email">
 
-   <div class="status" style="margin-top:9px" id="userText">
-    Authentication not initialized
-   </div>
+    <label>Password</label>
+    <input id="password" type="password" placeholder="Enter your password">
 
-   <div class="status" style="margin-top:7px" id="networkText">
-    Checking internet...
-   </div>
-  </div>
+    <div class="actions">
+      <button class="primary" id="loginBtn" onclick="login()">SIGN IN</button>
+      <button id="signupBtn" onclick="signup()">CREATE ACCOUNT</button>
+    </div>
 
-  <div class="status" id="activeCount">0 / 3 ACTIVE</div>
- </section>
+    <div class="status" id="authStatus">Waiting for sign-in.</div>
+    <p class="small">
+      Use the email and password registered with this Supabase project.
+      If email confirmation is enabled, confirm your email before signing in.
+    </p>
+  </section>
 
+  <!-- DASHBOARD -->
+  <section id="dashboard" class="hidden">
 
- <!-- SUPABASE AUTH -->
+    <section class="panel">
+      <div class="topline">
+        <h2>CONTROL CENTER</h2>
+        <button class="danger" onclick="logout()">SIGN OUT</button>
+      </div>
 
- <section class="panel">
-  <div class="section-title">SUPABASE AUTHENTICATION</div>
+      <div class="status" id="connectionStatus">
+        Checking connection...
+      </div>
 
-  <label>Email address</label>
-  <input id="email" type="email" placeholder="Enter your Supabase email">
+      <div class="actions">
+        <button class="primary" onclick="startAll()">START ALL</button>
+        <button class="danger" onclick="pauseAll()">PAUSE ALL</button>
+        <button onclick="loadAccounts()">SYNC DATABASE</button>
+      </div>
 
-  <label>Password</label>
-  <input id="password" type="password" placeholder="Enter password">
+      <p class="small">
+        Refresh timers operate while this dashboard is open.
+        They do not run on your phone while it is offline or the page is closed.
+      </p>
+    </section>
 
-  <button class="auth-button" id="loginButton" onclick="login()">
-   SIGN IN / CONNECT
-  </button>
+    <!-- ACCOUNT 1 -->
+    <section class="account" id="account1">
+      <div class="account-number">ACCOUNT SLOT 01</div>
+      <div class="topline"><h3>CHATLANKA ACCOUNT 1</h3></div>
 
-  <button class="auth-button secondary" onclick="logout()">
-   SIGN OUT
-  </button>
+      <label>Page URL</label>
+      <input id="url1" type="url"
+        placeholder="https://www.chatlanka.com/">
 
-  <div class="status" style="margin-top:12px">
-   Persistent session and automatic token renewal enabled.
-  </div>
- </section>
+      <label>Refresh interval</label>
+      <select id="interval1">
+        <option value="60">Every 1 minute</option>
+        <option value="120">Every 2 minutes</option>
+        <option value="300" selected>Every 5 minutes</option>
+        <option value="600">Every 10 minutes</option>
+        <option value="900">Every 15 minutes</option>
+        <option value="1800">Every 30 minutes</option>
+      </select>
 
+      <div class="actions">
+        <button onclick="saveAccount(1)">SAVE</button>
+        <button class="primary" onclick="refreshNow(1)">REFRESH NOW</button>
+        <button class="primary" onclick="startAccount(1)">START</button>
+        <button class="danger" onclick="pauseAccount(1)">PAUSE</button>
+        <button onclick="openPage(1)">OPEN PAGE</button>
+      </div>
 
- <!-- GLOBAL CONTROLS -->
+      <div class="status" id="status1">Not started.</div>
+      <iframe id="frame1" title="ChatLanka account 1"
+        loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+    </section>
 
- <section class="panel">
-  <div class="section-title">GLOBAL CONTROLS</div>
+    <!-- ACCOUNT 2 -->
+    <section class="account" id="account2">
+      <div class="account-number">ACCOUNT SLOT 02</div>
+      <div class="topline"><h3>CHATLANKA ACCOUNT 2</h3></div>
 
-  <div class="global-controls">
-   <button class="start-all" onclick="startAll()">
-    START ALL
-   </button>
+      <label>Page URL</label>
+      <input id="url2" type="url"
+        placeholder="https://www.chatlanka.com/">
 
-   <button class="pause-all" onclick="pauseAll()">
-    PAUSE ALL
-   </button>
-  </div>
- </section>
+      <label>Refresh interval</label>
+      <select id="interval2">
+        <option value="60">Every 1 minute</option>
+        <option value="120">Every 2 minutes</option>
+        <option value="300" selected>Every 5 minutes</option>
+        <option value="600">Every 10 minutes</option>
+        <option value="900">Every 15 minutes</option>
+        <option value="1800">Every 30 minutes</option>
+      </select>
 
+      <div class="actions">
+        <button onclick="saveAccount(2)">SAVE</button>
+        <button class="primary" onclick="refreshNow(2)">REFRESH NOW</button>
+        <button class="primary" onclick="startAccount(2)">START</button>
+        <button class="danger" onclick="pauseAccount(2)">PAUSE</button>
+        <button onclick="openPage(2)">OPEN PAGE</button>
+      </div>
 
- <!-- ACCOUNT CONTAINERS -->
+      <div class="status" id="status2">Not started.</div>
+      <iframe id="frame2" title="ChatLanka account 2"
+        loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+    </section>
 
- <div id="accounts"></div>
+    <!-- ACCOUNT 3 -->
+    <section class="account" id="account3">
+      <div class="account-number">ACCOUNT SLOT 03</div>
+      <div class="topline"><h3>CHATLANKA ACCOUNT 3</h3></div>
 
+      <label>Page URL</label>
+      <input id="url3" type="url"
+        placeholder="https://www.chatlanka.com/">
 
- <!-- ACTIVITY LOGS -->
+      <label>Refresh interval</label>
+      <select id="interval3">
+        <option value="60">Every 1 minute</option>
+        <option value="120">Every 2 minutes</option>
+        <option value="300" selected>Every 5 minutes</option>
+        <option value="600">Every 10 minutes</option>
+        <option value="900">Every 15 minutes</option>
+        <option value="1800">Every 30 minutes</option>
+      </select>
 
- <section class="logs">
-  <div class="logs-title">SYSTEM ACTIVITY LOGS</div>
-  <div id="loglist">System initialized.</div>
- </section>
+      <div class="actions">
+        <button onclick="saveAccount(3)">SAVE</button>
+        <button class="primary" onclick="refreshNow(3)">REFRESH NOW</button>
+        <button class="primary" onclick="startAccount(3)">START</button>
+        <button class="danger" onclick="pauseAccount(3)">PAUSE</button>
+        <button onclick="openPage(3)">OPEN PAGE</button>
+      </div>
 
+      <div class="status" id="status3">Not started.</div>
+      <iframe id="frame3" title="ChatLanka account 3"
+        loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+    </section>
+
+    <!-- ACTIVITY LOG -->
+    <section class="panel">
+      <h2>SYSTEM ACTIVITY LOG</h2>
+      <div class="logbox" id="logs">
+        <div class="logline">System initialized.</div>
+      </div>
+      <div class="actions">
+        <button onclick="clearLogs()">CLEAR LOGS</button>
+      </div>
+    </section>
+
+  </section>
 </main>
 
-<footer>
- CODE × CREATE × CONNECT × CHAOS
- <br><br>
- HEXWHISPER / CYBERCODECLOWN
-</footer>
-
+<footer>RELOADING BOT V2 · CODE × CREATE × CONNECT × CHAOS</footer>
 
 <script>
+/* =========================================
+   1. SUPABASE CONNECTION
+========================================= */
 
-/* ======================================
-   1. SUPABASE CONFIGURATION
-====================================== */
+const SUPABASE_URL =
+  "https://drgxqzvzepkgwewcunxu.supabase.co";
 
-const SUPABASE_URL = "https://drgxqzvzepkgwewcunxu.supabase.co";
-const SUPABASE_KEY = "sb_publishable_hmcG84daTjKvyStiPbWZ0w_9_FDK_BT";
+const SUPABASE_KEY =
+  "sb_publishable_hmcG84daTjKvyStiPbWZ0w_9_FDK_BT";
 
-const configured =
- SUPABASE_URL.startsWith("https://") &&
- !SUPABASE_URL.includes("YOUR_SUPABASE");
+const TABLE = "reload_accounts";
 
 let db = null;
 let currentUser = null;
-let authReady = false;
+let timers = {1:null, 2:null, 3:null};
+let accounts = {
+  1:{url:"", interval:300, enabled:false},
+  2:{url:"", interval:300, enabled:false},
+  3:{url:"", interval:300, enabled:false}
+};
 
-if(configured){
+const DEFAULT_URL = "https://www.chatlanka.com/";
 
- db = window.supabase.createClient(
-  SUPABASE_URL,
-  SUPABASE_KEY,
-  {
-   auth:{
-    persistSession:true,
-    autoRefreshToken:true,
-    detectSessionInUrl:true,
-    storage:window.localStorage
-   }
+/* =========================================
+   2. START SUPABASE CLIENT
+========================================= */
+
+function connectSupabase(){
+  if(!window.supabase){
+    setAuthStatus("Supabase library failed to load. Check your internet.");
+    return false;
   }
- );
 
+  try{
+    db = window.supabase.createClient(
+      SUPABASE_URL,
+      SUPABASE_KEY,
+      {
+        auth:{
+          persistSession:true,
+          autoRefreshToken:true,
+          detectSessionInUrl:true
+        }
+      }
+    );
+    return true;
+  }catch(error){
+    setAuthStatus("Supabase connection error: " + error.message);
+    return false;
+  }
 }
 
+/* =========================================
+   3. HELPERS
+========================================= */
 
-/* ======================================
-   2. ACCOUNT DATA
-====================================== */
+function byId(id){
+  return document.getElementById(id);
+}
 
-let accounts = [1,2,3].map(slot => ({
- slot,
- url:"",
- interval:300,
- enabled:false,
- lastCheck:null,
- timer:null
-}));
-
-
-/* ======================================
-   3. LOGGING
-====================================== */
+function setAuthStatus(message, isError=false){
+  const el = byId("authStatus");
+  el.textContent = message;
+  el.className = "status" + (isError ? " error" : "");
+}
 
 function log(message){
+  const box = byId("logs");
+  if(!box) return;
 
- const box = document.getElementById("loglist");
-
- const line = document.createElement("div");
-
- line.className = "log-line";
-
- line.textContent =
-  "[" + new Date().toLocaleTimeString() + "] " + message;
-
- box.prepend(line);
-
- while(box.children.length > 40){
-  box.removeChild(box.lastChild);
- }
-
+  const line = document.createElement("div");
+  line.className = "logline";
+  line.textContent = "[" + new Date().toLocaleTimeString() + "] " + message;
+  box.prepend(line);
 }
 
+function clearLogs(){
+  byId("logs").innerHTML = "";
+  log("Activity log cleared.");
+}
 
-/* ======================================
-   4. CONNECTION STATUS
-====================================== */
+function setStatus(slot, message, type=""){
+  const el = byId("status" + slot);
+  el.textContent = message;
+  el.className = "status " + type;
+}
 
 function updateConnection(){
-
- const dot = document.getElementById("connectionDot");
-
- const connected = !!currentUser;
-
- dot.className =
-  "dot " + (connected ? "on" : "");
-
- document.getElementById("connectionText").textContent =
-  connected ? "SUPABASE CONNECTED" : "SUPABASE DISCONNECTED";
-
- document.getElementById("userText").textContent =
-  currentUser
-   ? "SIGNED IN: " + currentUser.email
-   : "NOT SIGNED IN";
-
-}
-
-function updateNetwork(){
-
- const online = navigator.onLine;
-
- document.getElementById("networkText").textContent =
-  online ? "NETWORK: ONLINE" : "NETWORK: OFFLINE";
-
-}
-
-
-/* ======================================
-   5. URL VALIDATION
-====================================== */
-
-function validUrl(value){
-
- try{
-
-  const url = new URL(value);
-
-  return (
-   url.protocol === "https:" &&
-   (
-    url.hostname === "chatlanka.com" ||
-    url.hostname.endsWith(".chatlanka.com")
-   )
-  );
-
- }catch{
-
-  return false;
-
- }
-
-}
-
-
-/* ======================================
-   6. RENDER ACCOUNTS
-====================================== */
-
-function renderAccounts(){
-
- const root = document.getElementById("accounts");
-
- root.innerHTML = "";
-
- accounts.forEach(a => {
-
-  const card = document.createElement("section");
-
-  card.className = "account";
-  card.id = "account-"+a.slot;
-
-  card.innerHTML = `
-
-   <div class="account-head">
-
-    <div class="account-name">
-     ACCOUNT ${a.slot}
-    </div>
-
-    <div class="account-state" id="state-${a.slot}">
-     ${a.enabled ? "ACTIVE" : "PAUSED"}
-    </div>
-
-   </div>
-
-   <div class="account-body">
-
-    <label>CHATLANKA PAGE URL</label>
-
-    <input
-     type="url"
-     id="url-${a.slot}"
-     placeholder="https://www.chatlanka.com/..."
-     value="${escapeAttribute(a.url)}"
-    >
-
-    <label>AUTOMATIC CHECK INTERVAL</label>
-
-    <select id="interval-${a.slot}">
-     <option value="60">Every 1 minute</option>
-     <option value="300">Every 5 minutes</option>
-     <option value="600">Every 10 minutes</option>
-     <option value="1800">Every 30 minutes</option>
-     <option value="3600">Every 1 hour</option>
-     <option value="21600">Every 6 hours</option>
-     <option value="86400">Every 24 hours</option>
-    </select>
-
-    <div class="account-grid">
-
-     <button class="save"
-      onclick="saveAccount(${a.slot})">
-      SAVE SETTINGS
-     </button>
-
-     <button class="refresh"
-      onclick="refreshBrowser(${a.slot})">
-      REFRESH NOW
-     </button>
-
-     <button class="start"
-      onclick="startAccount(${a.slot})">
-      START
-     </button>
-
-     <button class="pause"
-      onclick="pauseAccount(${a.slot})">
-      PAUSE
-     </button>
-
-    </div>
-
-    <div class="browser">
-
-     <div class="browser-top">
-
-      <span class="browser-name">
-       MINI BROWSER ${a.slot}
-      </span>
-
-      <a
-       class="browser-link"
-       id="open-${a.slot}"
-       href="#"
-       target="_blank"
-       rel="noopener">
-       OPEN PAGE ↗
-      </a>
-
-     </div>
-
-     <div id="framebox-${a.slot}">
-      <div class="browser-empty">
-       <strong>RELOADING BOT</strong>
-       Enter a page URL and save your settings.
-      </div>
-     </div>
-
-    </div>
-
-    <div class="last-check">
-     LAST CHECK:
-     <span id="last-${a.slot}">Never</span>
-    </div>
-
-   </div>
-  `;
-
-  root.appendChild(card);
-
-  document.getElementById("interval-"+a.slot).value =
-   String(a.interval);
-
-  if(a.url){
-   updateBrowser(a.slot,false);
-  }
-
-  if(a.lastCheck){
-   updateLastCheck(a.slot);
-  }
-
-  updateAccountState(a.slot);
-
- });
-
- updateActiveCount();
-
-}
-
-
-function escapeAttribute(value){
-
- return String(value || "")
-  .replace(/&/g,"&amp;")
-  .replace(/"/g,"&quot;")
-  .replace(/</g,"&lt;")
-  .replace(/>/g,"&gt;");
-
-}
-
-
-/* ======================================
-   7. MINI BROWSER
-====================================== */
-
-function updateBrowser(slot,refresh){
-
- const a = accounts.find(x => x.slot === slot);
-
- const input = document.getElementById("url-"+slot);
-
- const url = input.value.trim();
-
- if(!validUrl(url)){
-  log("Account "+slot+": Invalid ChatLanka URL.");
-  return false;
- }
-
- a.url = url;
-
- const box = document.getElementById("framebox-"+slot);
-
- const link = document.getElementById("open-"+slot);
-
- link.href = url;
-
- let frame = box.querySelector("iframe");
-
- if(frame){
-
-  if(refresh){
-   frame.src = url;
-  }
-
- }else{
-
-  frame = document.createElement("iframe");
-
-  frame.title = "ChatLanka account "+slot;
-  frame.referrerPolicy = "strict-origin-when-cross-origin";
-  frame.loading = "lazy";
-  frame.src = url;
-
-  box.replaceChildren(frame);
-
- }
-
- return true;
-
-}
-
-
-function refreshBrowser(slot){
-
- if(!updateBrowser(slot,true)) return;
-
- const a = accounts.find(x => x.slot === slot);
-
- a.lastCheck = new Date().toISOString();
-
- updateLastCheck(slot);
-
- log("Account "+slot+": Browser preview refreshed.");
-
-}
-
-
-/* ======================================
-   8. ACCOUNT STATUS
-====================================== */
-
-function updateAccountState(slot){
-
- const a = accounts.find(x => x.slot === slot);
-
- const state = document.getElementById("state-"+slot);
-
- if(state){
-  state.textContent = a.enabled ? "ACTIVE" : "PAUSED";
- }
-
- updateActiveCount();
-
-}
-
-
-function updateActiveCount(){
-
- const count = accounts.filter(a => a.enabled).length;
-
- document.getElementById("activeCount").textContent =
-  count+" / 3 ACTIVE";
-
-}
-
-
-function updateLastCheck(slot){
-
- const a = accounts.find(x => x.slot === slot);
-
- const el = document.getElementById("last-"+slot);
-
- if(el && a.lastCheck){
-  el.textContent = new Date(a.lastCheck).toLocaleString();
- }
-
-}
-
-
-/* ======================================
-   9. SUPABASE SAVE
-====================================== */
-
-async function saveAccount(slot){
-
- if(!db || !currentUser){
-  log("Sign in to save account settings.");
-  return false;
- }
-
- const a = accounts.find(x => x.slot === slot);
-
- const url = document.getElementById("url-"+slot).value.trim();
-
- const interval = Number(
-  document.getElementById("interval-"+slot).value
- );
-
- if(!validUrl(url)){
-  log("Account "+slot+": Enter a valid HTTPS ChatLanka URL.");
-  return false;
- }
-
- a.url = url;
- a.interval = interval;
-
- const {error} = await db
-  .from("reload_accounts")
-  .upsert({
-   user_id:currentUser.id,
-   slot:slot,
-   page_url:url,
-   interval_seconds:interval,
-   enabled:a.enabled,
-   last_check:a.lastCheck
-  },{
-   onConflict:"user_id,slot"
-  });
-
- if(error){
-  log("Save failed: "+error.message);
-  return false;
- }
-
- log("Account "+slot+": Settings saved.");
-
- return true;
-
-}
-
-
-/* ======================================
-   10. LOAD SUPABASE ACCOUNTS
-====================================== */
-
-async function loadAccounts(){
-
- if(!db || !currentUser) return;
-
- const {data,error} = await db
-  .from("reload_accounts")
-  .select("*")
-  .eq("user_id",currentUser.id);
-
- if(error){
-  log("Database loading error: "+error.message);
-  return;
- }
-
- accounts.forEach(a => {
-  if(a.timer){
-   clearInterval(a.timer);
-   a.timer = null;
-  }
- });
-
- accounts = [1,2,3].map(slot => {
-
-  const saved = data.find(x => x.slot === slot);
-
-  return {
-   slot,
-   url:saved?.page_url || "",
-   interval:saved?.interval_seconds || 300,
-   enabled:!!saved?.enabled,
-   lastCheck:saved?.last_check || null,
-   timer:null
-  };
-
- });
-
- renderAccounts();
-
- log("Three account configurations restored.");
-
-}
-
-
-/* ======================================
-   11. LOCAL SCHEDULER
-====================================== */
-
-function startTimer(slot){
-
- const a = accounts.find(x => x.slot === slot);
-
- if(a.timer){
-  clearInterval(a.timer);
-  a.timer = null;
- }
-
- if(!a.enabled) return;
-
- a.timer = setInterval(async () => {
+  const el = byId("connectionStatus");
 
   if(!navigator.onLine){
-   log("Account "+slot+": Waiting for internet.");
-   return;
+    el.textContent = "Internet disconnected.";
+    el.className = "status error";
+    return;
   }
 
-  if(!a.url) return;
+  el.textContent = currentUser
+    ? "Connected · " + currentUser.email
+    : "Online · Not signed in";
 
-  refreshBrowser(slot);
-
- },a.interval*1000);
-
+  el.className = "status running";
 }
 
-
-async function startAccount(slot){
-
- const a = accounts.find(x => x.slot === slot);
-
- if(!db || !currentUser){
-  log("Sign in before starting accounts.");
-  return;
- }
-
- if(!validUrl(document.getElementById("url-"+slot).value.trim())){
-  log("Enter and save a valid URL first.");
-  return;
- }
-
- a.enabled = true;
-
- if(!await saveAccount(slot)){
-  a.enabled = false;
-  return;
- }
-
- startTimer(slot);
-
- updateAccountState(slot);
-
- log("Account "+slot+": Local automatic refresh started.");
-
+function validChatLankaUrl(value){
+  try{
+    const url = new URL(value);
+    return url.protocol === "https:" &&
+      (url.hostname === "chatlanka.com" ||
+       url.hostname.endsWith(".chatlanka.com"));
+  }catch(error){
+    return false;
+  }
 }
 
-
-async function pauseAccount(slot){
-
- const a = accounts.find(x => x.slot === slot);
-
- a.enabled = false;
-
- if(a.timer){
-  clearInterval(a.timer);
-  a.timer = null;
- }
-
- if(db && currentUser){
-  await saveAccount(slot);
- }
-
- updateAccountState(slot);
-
- log("Account "+slot+": Paused.");
-
+function getInput(slot){
+  return {
+    url:byId("url" + slot).value.trim(),
+    interval:Number(byId("interval" + slot).value)
+  };
 }
 
-
-/* ======================================
-   12. GLOBAL CONTROLS
-====================================== */
-
-async function startAll(){
-
- if(!db || !currentUser){
-  log("Sign in first.");
-  return;
- }
-
- for(const a of accounts){
-  await startAccount(a.slot);
- }
-
- log("Start All command completed.");
-
-}
-
-
-async function pauseAll(){
-
- for(const a of accounts){
-  await pauseAccount(a.slot);
- }
-
- log("All accounts paused.");
-
-}
-
-
-/* ======================================
-   13. SUPABASE AUTHENTICATION
-====================================== */
+/* =========================================
+   4. AUTHENTICATION
+========================================= */
 
 async function login(){
+  if(!db) return setAuthStatus("Supabase is not connected.", true);
 
- if(!db){
-  log("Add your Supabase project URL and publishable key.");
-  return;
- }
+  const email = byId("email").value.trim();
+  const password = byId("password").value;
 
- const email = document.getElementById("email").value.trim();
+  if(!email || !password){
+    return setAuthStatus("Enter your email and password.", true);
+  }
 
- const password = document.getElementById("password").value;
-
- if(!email || !password){
-  log("Enter your email and password.");
-  return;
- }
-
- const button = document.getElementById("loginButton");
-
- button.disabled = true;
- button.textContent = "CONNECTING...";
-
- try{
+  byId("loginBtn").disabled = true;
+  setAuthStatus("Signing in...");
 
   const {data,error} = await db.auth.signInWithPassword({
-   email,
-   password
+    email,
+    password
   });
 
-  if(error) throw error;
+  byId("loginBtn").disabled = false;
+
+  if(error){
+    setAuthStatus(error.message, true);
+    log("Sign-in failed: " + error.message);
+    return;
+  }
 
   currentUser = data.user;
-
-  updateConnection();
-
-  await loadAccounts();
-
-  log("Supabase login successful.");
-
- }catch(error){
-
-  log("Authentication error: "+error.message);
-
- }finally{
-
-  button.disabled = false;
-  button.textContent = "SIGN IN / CONNECT";
-
- }
-
+  await showDashboard();
+  log("Signed in successfully.");
 }
 
+async function signup(){
+  if(!db) return setAuthStatus("Supabase is not connected.", true);
+
+  const email = byId("email").value.trim();
+  const password = byId("password").value;
+
+  if(!email || !password){
+    return setAuthStatus("Enter an email and password.", true);
+  }
+
+  if(password.length < 6){
+    return setAuthStatus("Password must contain at least 6 characters.", true);
+  }
+
+  setAuthStatus("Creating your account...");
+
+  const {data,error} = await db.auth.signUp({
+    email,
+    password
+  });
+
+  if(error){
+    setAuthStatus(error.message, true);
+    return;
+  }
+
+  if(data.session){
+    currentUser = data.user;
+    await showDashboard();
+    log("New account created.");
+  }else{
+    setAuthStatus("Account created. Check your email if confirmation is required.");
+  }
+}
 
 async function logout(){
+  stopAllTimers();
 
- if(!db) return;
+  if(db){
+    const {error} = await db.auth.signOut();
+    if(error) log("Sign-out error: " + error.message);
+  }
 
- const {error} = await db.auth.signOut();
-
- if(error){
-  log("Sign out error: "+error.message);
-  return;
- }
-
- accounts.forEach(a => {
-  if(a.timer) clearInterval(a.timer);
- });
-
- currentUser = null;
-
- accounts = [1,2,3].map(slot => ({
-  slot,url:"",interval:300,
-  enabled:false,lastCheck:null,timer:null
- }));
-
- renderAccounts();
- updateConnection();
-
- log("Signed out successfully.");
-
+  currentUser = null;
+  byId("dashboard").classList.add("hidden");
+  byId("authPanel").classList.remove("hidden");
+  setAuthStatus("Signed out.");
+  updateConnection();
+  log("Signed out.");
 }
 
+/* =========================================
+   5. SHOW DASHBOARD
+========================================= */
 
-/* ======================================
-   14. AUTOMATIC SESSION RECOVERY
-====================================== */
-
-async function initialize(){
-
- renderAccounts();
- updateNetwork();
-
- if(!db){
-  log("Supabase configuration is missing.");
-  return;
- }
-
- try{
-
-  const {data,error} = await db.auth.getSession();
-
-  if(error) throw error;
-
-  currentUser = data.session?.user || null;
+async function showDashboard(){
+  byId("authPanel").classList.add("hidden");
+  byId("dashboard").classList.remove("hidden");
 
   updateConnection();
+  await loadAccounts();
 
-  if(currentUser){
-   await loadAccounts();
-   log("Existing Supabase session restored.");
-  }else{
-   log("Sign in to connect your account.");
+  for(let slot=1; slot<=3; slot++){
+    if(accounts[slot].enabled){
+      startTimer(slot);
+    }
   }
-
- }catch(error){
-
-  log("Session recovery error: "+error.message);
-
- }
-
- db.auth.onAuthStateChange((event,session) => {
-
-  currentUser = session?.user || null;
-
-  updateConnection();
-
-  if(event === "SIGNED_IN"){
-   setTimeout(() => loadAccounts(),0);
-  }
-
-  if(event === "SIGNED_OUT"){
-   log("Authentication session ended.");
-  }
-
-  if(event === "TOKEN_REFRESHED"){
-   log("Authentication token refreshed.");
-  }
-
- });
-
 }
 
+/* =========================================
+   6. LOAD ACCOUNT SETTINGS
+========================================= */
 
-/* ======================================
-   15. NETWORK RECOVERY
-====================================== */
+async function loadAccounts(){
+  if(!db || !currentUser) return;
 
-window.addEventListener("online",async () => {
+  log("Loading account settings...");
 
- updateNetwork();
+  const {data,error} = await db
+    .from(TABLE)
+    .select("*")
+    .eq("user_id", currentUser.id)
+    .order("slot");
 
- log("Internet connection restored.");
-
- if(db){
-
-  const {data,error} = await db.auth.getSession();
-
-  if(!error && data.session){
-
-   currentUser = data.session.user;
-
-   updateConnection();
-
-   await loadAccounts();
-
+  if(error){
+    log("Database load failed: " + error.message);
+    alert("Database error: " + error.message);
+    return;
   }
 
+  for(let slot=1; slot<=3; slot++){
+    const row = data.find(item => item.slot === slot);
+
+    accounts[slot] = row ? {
+      url:row.page_url || DEFAULT_URL,
+      interval:Number(row.interval_seconds) || 300,
+      enabled:Boolean(row.enabled)
+    } : {
+      url:DEFAULT_URL,
+      interval:300,
+      enabled:false
+    };
+
+    byId("url" + slot).value = accounts[slot].url;
+    byId("interval" + slot).value = String(accounts[slot].interval);
+
+    if(accounts[slot].enabled){
+      setStatus(slot, "Saved as active. Timer will run while dashboard is open.", "running");
+    }else{
+      setStatus(slot, "Loaded from Supabase. Not running.");
+    }
+  }
+
+  log("Account settings loaded.");
+}
+
+/* =========================================
+   7. SAVE ACCOUNT
+========================================= */
+
+async function saveAccount(slot, quiet=false){
+  if(!db || !currentUser){
+    if(!quiet) alert("Sign in first.");
+    return false;
+  }
+
+  const value = getInput(slot);
+
+  if(!validChatLankaUrl(value.url)){
+    if(!quiet) alert("Enter a valid HTTPS ChatLanka page URL.");
+    return false;
+  }
+
+  if(!Number.isFinite(value.interval) || value.interval < 60){
+    if(!quiet) alert("Refresh interval must be at least 60 seconds.");
+    return false;
+  }
+
+  const record = {
+    user_id:currentUser.id,
+    slot:slot,
+    page_url:value.url,
+    interval_seconds:value.interval,
+    enabled:accounts[slot].enabled,
+    updated_at:new Date().toISOString()
+  };
+
+  const {error} = await db
+    .from(TABLE)
+    .upsert(record,{onConflict:"user_id,slot"});
+
+  if(error){
+    log("Save failed for slot " + slot + ": " + error.message);
+    if(!quiet) alert("Save failed: " + error.message);
+    return false;
+  }
+
+  accounts[slot].url = value.url;
+  accounts[slot].interval = value.interval;
+
+  if(!quiet){
+    log("Account " + slot + " settings saved.");
+    setStatus(slot, "Settings saved to Supabase.");
+  }
+
+  return true;
+}
+
+/* =========================================
+   8. LOAD URL INTO PREVIEW
+========================================= */
+
+function updateBrowser(slot){
+  const url = byId("url" + slot).value.trim();
+
+  if(!validChatLankaUrl(url)){
+    setStatus(slot, "Enter a valid ChatLanka URL first.", "error");
+    return false;
+  }
+
+  const frame = byId("frame" + slot);
+  frame.src = url;
+
+  accounts[slot].url = url;
+  log("Preview requested for account " + slot + ".");
+  return true;
+}
+
+function openPage(slot){
+  const url = byId("url" + slot).value.trim();
+
+  if(!validChatLankaUrl(url)){
+    alert("Enter a valid ChatLanka URL first.");
+    return;
+  }
+
+  window.open(url,"_blank","noopener,noreferrer");
+}
+
+/* =========================================
+   9. REFRESH NOW
+========================================= */
+
+async function refreshNow(slot){
+  const saved = await saveAccount(slot,true);
+  if(!saved) return;
+
+  updateBrowser(slot);
+
+  accounts[slot].lastCheck = Date.now();
+
+  if(db && currentUser){
+    const {error} = await db
+      .from(TABLE)
+      .update({
+        last_check:new Date().toISOString(),
+        updated_at:new Date().toISOString()
+      })
+      .eq("user_id",currentUser.id)
+      .eq("slot",slot);
+
+    if(error) log("Could not update last-check time: " + error.message);
+  }
+
+  setStatus(slot,"Refresh requested at " + new Date().toLocaleTimeString(),"running");
+  log("Refresh requested for account " + slot + ".");
+}
+
+/* =========================================
+   10. START ONE ACCOUNT
+========================================= */
+
+async function startAccount(slot){
+  const saved = await saveAccount(slot,true);
+  if(!saved) return;
+
+  accounts[slot].enabled = true;
+
+  const {error} = await db
+    .from(TABLE)
+    .upsert({
+      user_id:currentUser.id,
+      slot:slot,
+      page_url:accounts[slot].url,
+      interval_seconds:accounts[slot].interval,
+      enabled:true,
+      updated_at:new Date().toISOString()
+    },{onConflict:"user_id,slot"});
+
+  if(error){
+    accounts[slot].enabled = false;
+    log("Could not activate account " + slot + ": " + error.message);
+    alert(error.message);
+    return;
+  }
+
+  startTimer(slot);
+  updateBrowser(slot);
+  setStatus(slot,"RUNNING · Every " + accounts[slot].interval + " seconds","running");
+  log("Account " + slot + " started.");
+}
+
+/* =========================================
+   11. LOCAL REFRESH TIMER
+========================================= */
+
+function startTimer(slot){
+  if(timers[slot]){
+    clearInterval(timers[slot]);
+    timers[slot] = null;
+  }
+
+  const seconds = Number(accounts[slot].interval) || 300;
+
+  timers[slot] = setInterval(()=>{
+    if(!currentUser || !navigator.onLine) return;
+
+    refreshNow(slot);
+  },seconds * 1000);
+
+  setStatus(slot,"RUNNING · Every " + seconds + " seconds","running");
+}
+
+function stopTimer(slot){
+  if(timers[slot]){
+    clearInterval(timers[slot]);
+    timers[slot] = null;
+  }
+}
+
+/* =========================================
+   12. PAUSE ONE ACCOUNT
+========================================= */
+
+async function pauseAccount(slot){
+  stopTimer(slot);
+  accounts[slot].enabled = false;
+
+  if(db && currentUser){
+    const {error} = await db
+      .from(TABLE)
+      .upsert({
+        user_id:currentUser.id,
+        slot:slot,
+        page_url:byId("url" + slot).value.trim() || DEFAULT_URL,
+        interval_seconds:Number(byId("interval" + slot).value) || 300,
+        enabled:false,
+        updated_at:new Date().toISOString()
+      },{onConflict:"user_id,slot"});
+
+    if(error){
+      
+      log("Save failed for Account " + slot + ": " + error.message);
+      return false;
+    }
+
+    log("Account " + slot + " settings saved successfully.");
+    return true;
+  } catch (error) {
+    log("Unexpected save error: " + error.message);
+    return false;
+  }
  }
-
-});
-
-
-window.addEventListener("offline",() => {
-
- updateNetwork();
-
- log("Internet disconnected. Waiting for reconnection.");
-
-});
-
+ 
 /* ======================================
-   16. FINAL SYSTEM INITIALIZATION
+   FINAL SYSTEM INITIALIZATION
 ====================================== */
 
 document.addEventListener("visibilitychange", () => {
@@ -1232,7 +837,7 @@ document.addEventListener("visibilitychange", () => {
     updateNetwork();
 
     if (db) {
-      db.auth.getSession().then(async ({data, error}) => {
+      db.auth.getSession().then(({ data, error }) => {
         if (error) {
           log("Session check failed: " + error.message);
           return;
@@ -1248,23 +853,15 @@ document.addEventListener("visibilitychange", () => {
 });
 
 /* ======================================
-   17. START APPLICATION
+   START APPLICATION
 ====================================== */
 
 initialize();
 
 /* ======================================
-   18. END OF RELOADING BOT V2
+   END OF RELOADING BOT V2
 ====================================== */
 
 </script>
-
 </body>
 </html>
-```
-
-<badge color="success">HTML document closed</badge>
-
-**Important:** Your original code already contains `initialize();` at the bottom. If you used that full version, remove the earlier occurrence so initialization runs only once.
-
-Also, this closes the HTML and JavaScript correctly. Cloud background refreshing still requires the separate Supabase scheduler and Edge Function.
