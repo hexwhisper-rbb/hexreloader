@@ -1,0 +1,790 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RELOADING BOT V2</title>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<style>
+*{box-sizing:border-box}
+
+:root{
+  --bg:#050807;
+  --panel:#0b1210;
+  --panel2:#101a16;
+  --green:#39ff88;
+  --text:#e4f5eb;
+  --muted:#84978d;
+  --border:#20372b;
+  --red:#ff6262;
+}
+
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--text);
+  font-family:Arial,sans-serif;
+}
+
+header{
+  padding:22px 16px;
+  background:#080e0b;
+  border-bottom:1px solid var(--border);
+  text-align:center;
+}
+
+.logo{
+  color:var(--green);
+  font-size:23px;
+  font-weight:900;
+  letter-spacing:2px;
+  text-shadow:0 0 12px #39ff8866;
+}
+
+.subtitle{
+  color:var(--muted);
+  font-size:11px;
+  margin-top:8px;
+  letter-spacing:2px;
+}
+
+.container{
+  width:100%;
+  max-width:1050px;
+  padding:15px;
+  margin:auto;
+}
+
+.statusbar{
+  background:var(--panel);
+  border:1px solid var(--border);
+  padding:15px;
+  border-radius:12px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:10px;
+  margin-bottom:15px;
+  flex-wrap:wrap;
+}
+
+.status{
+  font-size:12px;
+  color:var(--muted);
+}
+
+.dot{
+  display:inline-block;
+  height:8px;
+  width:8px;
+  background:#777;
+  border-radius:50%;
+  margin-right:6px;
+}
+
+.dot.on{
+  background:var(--green);
+  box-shadow:0 0 9px var(--green);
+}
+
+.global{
+  display:flex;
+  gap:9px;
+  margin-bottom:18px;
+}
+
+button{
+  border:0;
+  border-radius:7px;
+  padding:11px 14px;
+  font-weight:bold;
+  cursor:pointer;
+  font-size:12px;
+}
+
+.startall{
+  background:var(--green);
+  color:#001b0b;
+  flex:1;
+}
+
+.pauseall{
+  background:#26342c;
+  color:white;
+  flex:1;
+}
+
+.account{
+  background:var(--panel);
+  border:1px solid var(--border);
+  border-radius:13px;
+  margin-bottom:18px;
+  overflow:hidden;
+}
+
+.account-head{
+  padding:15px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  border-bottom:1px solid var(--border);
+}
+
+.account-title{
+  font-weight:900;
+  letter-spacing:1px;
+  color:var(--green);
+}
+
+.account-status{
+  color:var(--muted);
+  font-size:11px;
+}
+
+.content{
+  padding:15px;
+}
+
+label{
+  display:block;
+  font-size:11px;
+  color:var(--muted);
+  margin:13px 0 7px;
+}
+
+input,select{
+  width:100%;
+  padding:13px;
+  background:#050b08;
+  border:1px solid var(--border);
+  border-radius:7px;
+  color:white;
+  outline:none;
+  font-size:13px;
+}
+
+input:focus,select:focus{
+  border-color:var(--green);
+}
+
+.actions{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:8px;
+  margin-top:13px;
+}
+
+.save{
+  background:#173b27;
+  color:var(--green);
+}
+
+.refresh{
+  background:var(--green);
+  color:#001b0b;
+}
+
+.pause{
+  background:#29332e;
+  color:white;
+}
+
+.browser{
+  margin-top:16px;
+  border:1px solid var(--border);
+  border-radius:9px;
+  overflow:hidden;
+  background:#030605;
+}
+
+.browser-top{
+  padding:11px;
+  background:#111a15;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  font-size:11px;
+  color:var(--muted);
+}
+
+.browser iframe{
+  width:100%;
+  height:300px;
+  border:0;
+  background:#080e0b;
+}
+
+.browser-empty{
+  height:300px;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  text-align:center;
+  padding:20px;
+  color:var(--muted);
+  font-size:12px;
+}
+
+.openlink{
+  color:var(--green);
+  text-decoration:none;
+  font-size:11px;
+}
+
+.logs{
+  background:var(--panel);
+  border:1px solid var(--border);
+  padding:15px;
+  border-radius:12px;
+  margin-top:20px;
+}
+
+.logs h3{
+  color:var(--green);
+  font-size:13px;
+}
+
+#loglist{
+  color:var(--muted);
+  font-size:11px;
+  line-height:2;
+  overflow-wrap:anywhere;
+}
+
+.auth{
+  background:var(--panel);
+  border:1px solid var(--border);
+  border-radius:12px;
+  padding:17px;
+  margin-bottom:18px;
+}
+
+.auth h3{
+  color:var(--green);
+  font-size:13px;
+}
+
+.auth button{
+  width:100%;
+  margin-top:10px;
+  background:var(--green);
+  color:#001b0b;
+}
+
+footer{
+  padding:25px;
+  text-align:center;
+  color:#52645a;
+  font-size:10px;
+  letter-spacing:2px;
+}
+
+@media(min-width:750px){
+  .account-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:15px;
+  }
+  .account{margin-bottom:0}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">RELOADING BOT V2</div>
+  <div class="subtitle">HEXWHISPER CLOUD CONTROL SYSTEM</div>
+</header>
+
+<main class="container">
+
+  <section class="statusbar">
+    <div>
+      <div class="status">
+        <span class="dot" id="connectionDot"></span>
+        <span id="connectionText">SUPABASE DISCONNECTED</span>
+      </div>
+      <div class="status" style="margin-top:8px">
+        <span id="userText">Not signed in</span>
+      </div>
+    </div>
+    <div class="status" id="activeCount">0 / 3 ACTIVE</div>
+  </section>
+
+  <section class="auth" id="authPanel">
+    <h3>SUPABASE ACCOUNT LOGIN</h3>
+    <label>Email address</label>
+    <input id="email" type="email" placeholder="Your email">
+    <label>Password</label>
+    <input id="password" type="password" placeholder="Your password">
+    <button onclick="login()">CONNECT / SIGN IN</button>
+    <button onclick="logout()" style="background:#29332e;color:white">
+      SIGN OUT
+    </button>
+  </section>
+
+  <div class="global">
+    <button class="startall" onclick="startAll()">START ALL</button>
+    <button class="pauseall" onclick="pauseAll()">PAUSE ALL</button>
+  </div>
+
+  <section class="account-grid" id="accounts"></section>
+
+  <section class="logs">
+    <h3>ACTIVITY LOGS</h3>
+    <div id="loglist">System initialized. Waiting for connection...</div>
+  </section>
+
+</main>
+
+<footer>
+  CODE × CREATE × CONNECT × CHAOS
+  <br><br>
+  HEXWHISPER / CYBERCODECLOWN
+</footer>
+
+<script>
+/* =================================
+   SUPABASE CONFIGURATION
+================================= */
+
+const SUPABASE_URL = "https://drgxqzvzepkgwewcunxu.supabase.co";
+const SUPABASE_KEY = "sb_publishable_hmcG84daTjKvyStiPbWZ0w_9_FDK_BT";
+
+const configured =
+  SUPABASE_URL.startsWith("https://") &&
+  !SUPABASE_URL.includes("YOUR_SUPABASE");
+
+let db = null;
+let currentUser = null;
+let accounts = [1,2,3].map(slot => ({
+  slot,
+  url:"",
+  interval:300,
+  enabled:false,
+  lastCheck:null
+}));
+
+if(configured){
+  db = window.supabase.createClient(
+    SUPABASE_URL,
+    SUPABASE_KEY
+  );
+}
+
+/* =================================
+   LOG SYSTEM
+================================= */
+
+function log(message){
+  const box = document.getElementById("loglist");
+  const time = new Date().toLocaleTimeString();
+
+  const line = document.createElement("div");
+  line.textContent = "[" + time + "] " + message;
+
+  box.prepend(line);
+
+  while(box.children.length > 30){
+    box.removeChild(box.lastChild);
+  }
+}
+
+/* =================================
+   ACCOUNT INTERFACE
+================================= */
+
+function renderAccounts(){
+  const root = document.getElementById("accounts");
+  root.innerHTML = "";
+
+  accounts.forEach(a => {
+    const card = document.createElement("article");
+    card.className = "account";
+
+    card.innerHTML = `
+      <div class="account-head">
+        <div class="account-title">ACCOUNT ${a.slot}</div>
+        <div class="account-status" id="state-${a.slot}">
+          ${a.enabled ? "SCHEDULED" : "PAUSED"}
+        </div>
+      </div>
+
+      <div class="content">
+        <label>CHATLANKA PAGE URL</label>
+        <input
+          id="url-${a.slot}"
+          type="url"
+          placeholder="https://www.chatlanka.com/..."
+          value="${escapeAttribute(a.url)}"
+        >
+
+        <label>BACKGROUND CHECK INTERVAL</label>
+        <select id="interval-${a.slot}">
+          <option value="60">Every 1 minute</option>
+          <option value="300">Every 5 minutes</option>
+          <option value="600">Every 10 minutes</option>
+          <option value="1800">Every 30 minutes</option>
+          <option value="3600">Every 1 hour</option>
+          <option value="21600">Every 6 hours</option>
+          <option value="86400">Every 24 hours</option>
+        </select>
+
+        <div class="actions">
+          <button class="save" onclick="saveAccount(${a.slot})">
+            SAVE
+          </button>
+          <button class="refresh" onclick="previewRefresh(${a.slot})">
+            REFRESH
+          </button>
+          <button class="pause" onclick="toggleAccount(${a.slot})">
+            ${a.enabled ? "PAUSE" : "START"}
+          </button>
+        </div>
+
+        <div class="browser">
+          <div class="browser-top">
+            <span>MINI BROWSER ${a.slot}</span>
+            <a class="openlink"
+              id="open-${a.slot}"
+              href="#"
+              target="_blank"
+              rel="noopener">
+              OPEN PAGE ↗
+            </a>
+          </div>
+
+          <div id="framebox-${a.slot}">
+            <div class="browser-empty">
+              Enter a ChatLanka URL and save it to load the preview.
+            </div>
+          </div>
+        </div>
+
+        <div class="status" style="margin-top:12px">
+          LAST CHECK:
+          <span id="last-${a.slot}">Never</span>
+        </div>
+      </div>
+    `;
+
+    root.appendChild(card);
+
+    document.getElementById("interval-"+a.slot).value =
+      String(a.interval);
+
+    if(a.url){
+      updateBrowser(a.slot, false);
+    }
+  });
+
+  updateActiveCount();
+}
+
+function escapeAttribute(value){
+  return String(value || "")
+    .replace(/&/g,"&amp;")
+    .replace(/"/g,"&quot;")
+    .replace(/</g,"&lt;")
+    .replace(/>/g,"&gt;");
+}
+
+function validUrl(value){
+  try{
+    const u = new URL(value);
+
+    return u.protocol === "https:" &&
+      (u.hostname === "chatlanka.com" ||
+       u.hostname.endsWith(".chatlanka.com"));
+  }catch{
+    return false;
+  }
+}
+
+/* =================================
+   BROWSER PREVIEW
+================================= */
+
+function updateBrowser(slot, refresh){
+  const a = accounts.find(x => x.slot === slot);
+  const input = document.getElementById("url-"+slot);
+
+  const url = input.value.trim();
+
+  if(!validUrl(url)){
+    log("Account "+slot+": Enter a valid HTTPS ChatLanka URL.");
+    return;
+  }
+
+  a.url = url;
+
+  const box = document.getElementById("framebox-"+slot);
+  const link = document.getElementById("open-"+slot);
+
+  link.href = url;
+
+  if(refresh){
+    const old = box.querySelector("iframe");
+
+    if(old){
+      old.src = url;
+      log("Account "+slot+": Browser preview refreshed.");
+      return;
+    }
+  }
+
+  const frame = document.createElement("iframe");
+  frame.src = url;
+  frame.title = "ChatLanka account "+slot;
+  frame.loading = "lazy";
+  frame.referrerPolicy = "no-referrer";
+
+  box.replaceChildren(frame);
+}
+
+function previewRefresh(slot){
+  updateBrowser(slot, true);
+}
+
+/* =================================
+   SUPABASE AUTHENTICATION
+================================= */
+
+async function login(){
+  if(!db){
+    log("Add your Supabase URL and publishable key first.");
+    return;
+  }
+
+  const email = document.getElementById("email").value.trim();
+  const password = document.getElementById("password").value;
+
+  if(!email || !password){
+    log("Enter your email and password.");
+    return;
+  }
+
+  const {data,error} = await db.auth.signInWithPassword({
+    email,password
+  });
+
+  if(error){
+    log("Login failed: "+error.message);
+    return;
+  }
+
+  currentUser = data.user;
+  updateConnection(true);
+  await loadAccounts();
+  log("Supabase connected successfully.");
+}
+
+async function logout(){
+  if(!db) return;
+
+  const {error} = await db.auth.signOut();
+
+  if(error){
+    log("Sign out failed: "+error.message);
+    return;
+  }
+
+  currentUser = null;
+  accounts = [1,2,3].map(slot => ({
+    slot,url:"",interval:300,enabled:false,lastCheck:null
+  }));
+
+  renderAccounts();
+  updateConnection(false);
+  log("Signed out.");
+}
+
+function updateConnection(connected){
+  document.getElementById("connectionDot")
+    .classList.toggle("on",connected);
+
+  document.getElementById("connectionText").textContent =
+    connected ? "SUPABASE CONNECTED" : "SUPABASE DISCONNECTED";
+
+  document.getElementById("userText").textContent =
+    currentUser ? currentUser.email : "Not signed in";
+}
+
+/* =================================
+   DATABASE OPERATIONS
+================================= */
+
+async function loadAccounts(){
+  if(!db || !currentUser) return;
+
+  const {data,error} = await db
+    .from("reload_accounts")
+    .select("*")
+    .eq("user_id",currentUser.id);
+
+  if(error){
+    log("Loading settings failed: "+error.message);
+    return;
+  }
+
+  accounts = [1,2,3].map(slot => {
+    const saved = data.find(x => x.slot === slot);
+
+    return saved ? {
+      slot,
+      url:saved.page_url || "",
+      interval:saved.interval_seconds || 300,
+      enabled:!!saved.enabled,
+      lastCheck:saved.last_check || null
+    } : {
+      slot,url:"",interval:300,enabled:false,lastCheck:null
+    };
+  });
+
+  renderAccounts();
+
+  accounts.forEach(a => {
+    if(a.lastCheck){
+      document.getElementById("last-"+a.slot).textContent =
+        new Date(a.lastCheck).toLocaleString();
+    }
+  });
+
+  log("Three account settings loaded.");
+}
+
+async function saveAccount(slot){
+  if(!db || !currentUser){
+    log("Sign in before saving settings.");
+    return;
+  }
+
+  const a = accounts.find(x => x.slot === slot);
+
+  const url = document.getElementById("url-"+slot).value.trim();
+  const interval = Number(
+    document.getElementById("interval-"+slot).value
+  );
+
+  if(!validUrl(url)){
+    log("Account "+slot+": Invalid ChatLanka URL.");
+    return;
+  }
+
+  a.url = url;
+  a.interval = interval;
+
+  const {error} = await db
+    .from("reload_accounts")
+    .upsert({
+      user_id:currentUser.id,
+      slot,
+      page_url:url,
+      interval_seconds:interval,
+      enabled:a.enabled
+    },{
+      onConflict:"user_id,slot"
+    });
+
+  if(error){
+    log("Save failed: "+error.message);
+    return;
+  }
+
+  updateBrowser(slot,false);
+  log("Account "+slot+" settings saved.");
+}
+
+async function toggleAccount(slot){
+  const a = accounts.find(x => x.slot === slot);
+
+  a.enabled = !a.enabled;
+
+  await saveAccount(slot);
+
+  document.getElementById("state-"+slot).textContent =
+    a.enabled ? "SCHEDULED" : "PAUSED";
+
+  document.querySelector(
+    "#state-"+slot
+  ).parentElement;
+
+  const button = document.querySelector(
+    `.account:nth-child(${slot}) .actions button:last-child`
+  );
+
+  if(button){
+    button.textContent = a.enabled ? "PAUSE" : "START";
+  }
+
+  updateActiveCount();
+}
+
+/* =================================
+   GLOBAL CONTROLS
+================================= */
+
+async function startAll(){
+  for(const a of accounts){
+    a.enabled = true;
+    await saveAccount(a.slot);
+  }
+
+  renderAccounts();
+  log("All three accounts scheduled.");
+}
+
+async function pauseAll(){
+  for(const a of accounts){
+    a.enabled = false;
+    await saveAccount(a.slot);
+  }
+
+  renderAccounts();
+  log("All three accounts paused.");
+}
+
+function updateActiveCount(){
+  const count = accounts.filter(a => a.enabled).length;
+
+  document.getElementById("activeCount").textContent =
+    count+" / 3 ACTIVE";
+}
+
+/* =================================
+   STARTUP
+================================= */
+
+async function initialize(){
+  renderAccounts();
+
+  if(!db){
+    log("Supabase configuration required.");
+    return;
+  }
+
+  const {data} = await db.auth.getSession();
+
+  if(data.session){
+    currentUser = data.session.user;
+    updateConnection(true);
+    await loadAccounts();
+  }
+
+  db.auth.onAuthStateChange((event,session) => {
+    if(event === "SIGNED_OUT"){
+      currentUser = null;
+      updateConnection(false);
+    }
+  });
+}
+
+initialize();
+</script>
+
+</body>
+</html>
